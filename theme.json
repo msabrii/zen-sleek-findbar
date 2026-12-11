@@ -1,0 +1,17 @@
+{
+	"id": "zen-sleek-findbar",
+	"name": "Sleek Find Bar",
+	"description": "An Arc-inspired find bar: a compact floating pill in the top-right, tinted with your workspace.",
+	"homepage": "https://github.com/msabrii/zen-sleek-findbar",
+	"image": "https://raw.githubusercontent.com/msabrii/zen-sleek-findbar/main/image.png",
+	"readme": "https://raw.githubusercontent.com/msabrii/zen-sleek-findbar/main/README.md",
+	"style": {
+		"chrome": "userChrome.css"
+	},
+	"author": "msabrii",
+	"version": "1.0.0",
+	"tags": ["findbar", "find-bar", "search", "arc", "minimal"],
+	"createdAt": "2026-12-11",
+	"updatedAt": "2026-12-11",
+	"fork": ["zen"]
+}

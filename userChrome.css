@@ -1,0 +1,165 @@
+/* Arc-style find bar: a compact floating pill in the top-right of the page.
+   Selectors follow RobotoSkunk/zen-better-findbar; don't run both at once. */
+
+findbar {
+	/* Tinted with the workspace accent: Zen sets --zen-primary-color on the root,
+	   while --zen-main-browser-background is a gradient scoped to the backdrop. */
+	--arc-find-tint: light-dark(
+		color-mix(in srgb, var(--zen-primary-color, #888) 22%, white),
+		color-mix(in srgb, var(--zen-primary-color, #888) 25%, #1b1b1b)
+	);
+	--arc-find-bg: color-mix(in srgb, var(--arc-find-tint) 92%, transparent);
+	--arc-find-fg: light-dark(#1d1d1f, #f5f5f7);
+	--arc-find-border: color-mix(in srgb, var(--arc-find-fg) 18%, transparent);
+
+	position: fixed !important;
+	top: 12px !important;
+	right: 12px !important;
+	bottom: auto !important;
+	left: auto !important;
+	z-index: 20 !important;
+
+	display: flex !important;
+	width: 340px !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 3px 4px 3px 12px !important;
+	align-items: center !important;
+
+	background: var(--arc-find-bg) !important;
+	backdrop-filter: blur(20px) saturate(180%);
+	color: var(--arc-find-fg) !important;
+	border: 1px solid var(--arc-find-border) !important;
+	border-radius: 12px !important;
+	box-shadow: 0 8px 24px rgb(0 0 0 / 0.22), 0 1px 3px rgb(0 0 0 / 0.12) !important;
+
+	overflow: visible !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	transform: translateY(0) scale(1);
+	transform-origin: top right;
+	transition: transform 0.18s ease, opacity 0.18s ease !important;
+
+	&[hidden] {
+		opacity: 0 !important;
+		transform: translateY(-6px) scale(0.97);
+		pointer-events: none;
+	}
+
+	@starting-style {
+		opacity: 0 !important;
+		transform: translateY(-6px) scale(0.97);
+	}
+
+	/* Zen renders close first; Arc puts it last. */
+	& .findbar-closebutton { order: 99; }
+
+	& .findbar-container {
+		flex: 1 !important;
+		min-width: 0 !important;
+		flex-wrap: nowrap !important;
+		align-items: center !important;
+		gap: 2px;
+		height: auto !important;
+		padding: 0 !important;
+		overflow: visible !important;
+	}
+
+	/* Flatten the input+arrows wrapper so the count can sit between the input
+	   and the arrows, Arc-style: icon, text, count, arrows, divider, close. */
+	& .findbar-container > :first-child {
+		display: contents !important;
+	}
+	& .findbar-container::before { order: -1; }
+	& .findbar-textbox { order: 0; }
+	& .findbar-label.found-matches { order: 1; }
+	& .findbar-find-previous { order: 2; }
+	& .findbar-find-next { order: 3; }
+	& .findbar-container::after { order: 4; }
+
+	& .findbar-container::before {
+		content: "";
+		width: 15px;
+		height: 15px;
+		margin-inline-end: 6px;
+		flex-shrink: 0;
+		background: url("chrome://global/skin/icons/search-glass.svg") center / contain no-repeat;
+		-moz-context-properties: fill;
+		fill: currentColor;
+		opacity: 0.6;
+	}
+
+	& .findbar-container::after {
+		content: "";
+		width: 1px;
+		height: 16px;
+		margin-inline: 4px 2px;
+		flex-shrink: 0;
+		background: var(--arc-find-border);
+	}
+
+	/* Straight arrows like Arc, from Firefox's back-arrow icon rotated. */
+	& .findbar-find-previous,
+	& .findbar-find-next {
+		list-style-image: url("chrome://global/skin/icons/arrow-left.svg") !important;
+	}
+	& .findbar-find-previous .toolbarbutton-icon { transform: rotate(90deg); }
+	& .findbar-find-next .toolbarbutton-icon { transform: rotate(-90deg); }
+
+	/* Arc shows only the input, the count, the arrows and close. */
+	& .findbar-highlight,
+	& .findbar-case-sensitive,
+	& .findbar-match-diacritics,
+	& .findbar-entire-word,
+	& .findbar-find-status {
+		display: none !important;
+	}
+
+	& .findbar-textbox {
+		flex: 1 !important;
+		min-width: 0 !important;
+		width: auto !important;
+		margin: 0 !important;
+		padding: 4px 0 !important;
+		background: transparent !important;
+		color: inherit !important;
+		border: none !important;
+		outline: none !important;
+		box-shadow: none !important;
+		font-size: 13px !important;
+
+		&[status="notfound"] {
+			background: transparent !important;
+			color: #ff5f57 !important;
+		}
+	}
+
+	& .findbar-container > .findbar-label.found-matches {
+		margin: 0 6px !important;
+		font-size: 12px !important;
+		color: var(--arc-find-fg) !important;
+		opacity: 0.55;
+		white-space: nowrap;
+		flex-shrink: 0 !important;
+		font-variant-numeric: tabular-nums;
+	}
+
+	& .findbar-find-previous,
+	& .findbar-find-next,
+	& .findbar-closebutton {
+		width: 26px !important;
+		height: 26px !important;
+		margin: 0 !important;
+		padding: 5px !important;
+		border: none !important;
+		border-radius: 7px !important;
+		background: transparent !important;
+		color: inherit !important;
+		opacity: 0.7;
+
+		&:hover {
+			opacity: 1;
+			background: color-mix(in srgb, var(--arc-find-fg) 10%, transparent) !important;
+		}
+	}
+}
